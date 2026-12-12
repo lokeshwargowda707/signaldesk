@@ -1,0 +1,348 @@
+@import "tailwindcss";
+
+:root {
+  /* Orvio Glass Lime & Deep Ocean-Teal Fintech Theme */
+  --bg-canvas: #e5f0f8;
+  --bg-shell: rgba(247, 251, 255, 0.78);
+  --bg-card: rgba(255, 255, 255, 0.84);
+  --bg-surface-subtle: rgba(240, 247, 252, 0.9);
+  --bg-surface-hover: rgba(255, 255, 255, 0.98);
+  --bg-dark-teal: #042e43;
+  --bg-obsidian: #071923;
+
+  --border-subtle: rgba(186, 210, 228, 0.55);
+  --border-glass: rgba(255, 255, 255, 0.9);
+  --border-strong: rgba(148, 184, 210, 0.75);
+
+  --shadow-shell: 0 28px 70px -18px rgba(4, 46, 67, 0.16), 0 4px 18px -4px rgba(14, 116, 144, 0.08);
+  --shadow-card: 0 10px 28px -10px rgba(4, 46, 67, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-card-hover: 0 16px 34px -10px rgba(4, 46, 67, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-lime: 0 10px 24px -6px rgba(132, 204, 22, 0.45);
+
+  --text-primary: #071e2c;
+  --text-secondary: #3b5568;
+  --text-muted: #5d778b;
+
+  /* Brand Lime & Ocean-Teal Accents */
+  --lime: #a3e635;
+  --lime-vivid: #9ae600;
+  --lime-deep: #4d7c0f;
+  --accent: #0284c7;
+  --accent-teal: #0d9488;
+  --accent-soft: #ecfccb;
+
+  --gain: #15803d;
+  --gain-bright: #65a30d;
+  --gain-soft: #f0fdf4;
+  --gain-border: #bbf7d0;
+
+  --loss: #be123c;
+  --loss-bright: #f43f5e;
+  --loss-soft: #fff1f2;
+  --loss-border: #fecdd3;
+
+  --warn: #b45309;
+  --warn-bright: #f59e0b;
+  --warn-soft: #fffbeb;
+  --warn-border: #fde68a;
+
+  --neutral: #5d778b;
+
+  --radius-shell: 28px;
+  --radius-panel: 22px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [tabindex] {
+    transition: box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 150ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid #65a30d;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Orvio Sky-Ice Atmospheric Backdrop */
+.app-backdrop {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 18% 0%, rgba(14, 116, 144, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 40% at 85% 4%, rgba(163, 230, 53, 0.16) 0%, transparent 60%),
+    radial-gradient(circle at 88% 86%, rgba(45, 212, 191, 0.18) 0%, transparent 45%),
+    linear-gradient(180deg, #cfe3f2 0%, #eaf3fa 38%, #f4f8fc 100%);
+}
+
+/* Frosted Glass App Shell & Cards */
+.sd-shell {
+  background: var(--bg-shell);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-shell);
+  box-shadow: var(--shadow-shell);
+}
+
+.sd-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.sd-card-interactive {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
+}
+
+.sd-card-interactive:hover {
+  border-color: #84cc16;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+/* Signature Orvio Deep Ocean-Teal & Seafoam Glass Featured Surfaces */
+.sd-card-featured {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(163, 230, 53, 0.28), transparent 52%),
+    linear-gradient(135deg, #063b54 0%, #0a4f6e 60%, #0d6e82 100%);
+  color: #ffffff;
+  border: 1px solid rgba(163, 230, 53, 0.35);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 18px 36px -14px rgba(4, 46, 67, 0.45);
+}
+
+.sd-hero-glass {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(163, 230, 53, 0.24), transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(45, 212, 191, 0.22), transparent 50%),
+    linear-gradient(135deg, #042e43 0%, #084461 52%, #0e6685 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  box-shadow: 0 22px 44px -16px rgba(4, 46, 67, 0.42);
+}
+
+.sd-seafoam-glass {
+  background: linear-gradient(135deg, rgba(167, 243, 208, 0.55) 0%, rgba(186, 230, 253, 0.6) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: var(--radius-panel);
+}
+
+.sd-inset {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+}
+
+.sd-inset-sm {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+}
+
+.sd-dark-card {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(163, 230, 53, 0.22), transparent 48%),
+    radial-gradient(circle at 10% 90%, rgba(14, 165, 233, 0.22), transparent 50%),
+    #071923;
+  color: #f8fafc;
+  border: 1px solid rgba(163, 230, 53, 0.2);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 18px 34px -12px rgba(4, 24, 36, 0.55);
+}
+
+/* Tactile Glass & Lime Buttons */
+.sd-btn {
+  min-height: 40px;
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 3px 10px rgba(4, 46, 67, 0.05);
+  cursor: pointer;
+}
+
+.sd-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 16px rgba(4, 46, 67, 0.09);
+}
+
+.sd-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.sd-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Signature Orvio Electric Lime Primary CTA */
+.sd-btn-primary {
+  min-height: 40px;
+  border-radius: var(--radius-control);
+  background: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
+  color: #062111;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--shadow-lime);
+  cursor: pointer;
+}
+
+.sd-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #bef264 0%, #a3e635 100%);
+  box-shadow: 0 12px 26px -6px rgba(132, 204, 22, 0.6);
+  transform: translateY(-1px);
+}
+
+.sd-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.sd-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Motion Flow Chart & Live Pulse Animations */
+@keyframes sd-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes sd-flow-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes sd-dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.sd-live-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sd-pulse-ring 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.sd-flow-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 59, 84, 0.08) 0%,
+    rgba(163, 230, 53, 0.48) 50%,
+    rgba(14, 165, 233, 0.16) 100%
+  );
+  background-size: 200% 100%;
+  animation: sd-flow-shimmer 3s linear infinite;
+}
+
+.recharts-area-curve {
+  filter: drop-shadow(0 5px 10px rgba(4, 46, 67, 0.18));
+}
+
+.sd-flow-overlay .recharts-line-curve {
+  stroke-dasharray: 10 14;
+  animation: sd-dash-flow 1.8s linear infinite;
+}
+
+/* Ticker Tape Animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: ticker-scroll 42s linear infinite;
+}
+
+.ticker-container:hover .ticker-track,
+.ticker-container:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Subtle Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Accessibility: honor prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+    transform: none !important;
+    width: auto;
+  }
+}
